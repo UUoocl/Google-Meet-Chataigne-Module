@@ -1,0 +1,358 @@
+{
+  "name": "Google Meet",
+  "type": "WebSocket Server",
+  "path": "Software",
+  "version": "1.0.0",
+  "description": "Receives Google Meet events (including Host controls) and sends bidirectional commands over WebSocket",
+  "url": "https://github.com/UUoocl/Google-Meet-Chataigne-Module",
+  "hasInput": true,
+  "hasOutput": true,
+  "hideDefaultCommands": true,
+  "defaults": {
+    "protocol": "JSON",
+    "localPort": 8080,
+    "autoAdd": true
+  },
+  "hideDefaultParameters": [
+    "useSecureConnection",
+    "protocol",
+    "autoAdd",
+    "messageStructure",
+    "customSeparator",
+    "firstValueIsTheName",
+    "passThrough"
+  ],
+  "parameters": {},
+  "values": {
+    "connectionStatus": {
+      "type": "String",
+      "default": "disconnected",
+      "readOnly": true,
+      "description": "WebSocket injector connection status (disconnected, connected)"
+    },
+    "meetingTitle": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Title or meeting code of the current Google Meet"
+    },
+    "activeSpeaker": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Name of the current active speaker in Google Meet"
+    },
+    "muted": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the local Google Meet microphone is muted"
+    },
+    "videoOff": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the local Google Meet camera is turned off"
+    },
+    "handRaised": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the local user's hand is currently raised"
+    },
+    "captionsOn": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether live captions are currently enabled"
+    },
+    "isHost": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the local user has Host controls in the meeting"
+    },
+    "screenSharing": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether someone is currently presenting/sharing their screen"
+    },
+    "screenSharer": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Name of the participant currently presenting"
+    },
+    "localSharing": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the local user is currently presenting"
+    },
+    "participantsPanelOpen": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the People side panel is currently open"
+    },
+    "chatPanelOpen": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the Chat side panel is currently open"
+    },
+    "hostPanelOpen": {
+      "type": "Boolean",
+      "default": false,
+      "readOnly": true,
+      "description": "Whether the Host controls side panel is currently open"
+    },
+    "participantsCount": {
+      "type": "Integer",
+      "default": 0,
+      "min": 0,
+      "readOnly": true,
+      "description": "Current number of participants in the Google Meet"
+    },
+    "removedParticipant": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Name of the participant who most recently left the meeting"
+    },
+    "lastChatSender": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Sender of the most recent Google Meet chat message"
+    },
+    "lastChatMessage": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Text of the most recent Google Meet chat message"
+    },
+    "lastCaptionSender": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Speaker name of the most recent live caption"
+    },
+    "lastCaptionText": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Text of the most recent live caption"
+    },
+    "lastReactionSender": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Sender of the most recent Google Meet reaction"
+    },
+    "lastReactionEmoji": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Alphanumeric code of the most recent Google Meet reaction"
+    },
+    "lastReactionCode": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Alphanumeric code of the most recent Google Meet reaction (e.g. thumbs_up)"
+    },
+    "reactionCount": {
+      "type": "Integer",
+      "default": 0,
+      "min": 0,
+      "readOnly": true,
+      "description": "Running count of reactions received in this session"
+    },
+    "event": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Last event type received from the Google Meet injector"
+    },
+    "error": {
+      "type": "String",
+      "default": "",
+      "readOnly": true,
+      "description": "Error message reported by the Google Meet injector"
+    },
+    "onChatMessage": {
+      "type": "Trigger",
+      "readOnly": true,
+      "description": "Triggered when a new Google Meet chat message is received"
+    },
+    "onCaption": {
+      "type": "Trigger",
+      "readOnly": true,
+      "description": "Triggered when a live caption is updated"
+    },
+    "onReaction": {
+      "type": "Trigger",
+      "readOnly": true,
+      "description": "Triggered when a Google Meet reaction is received"
+    },
+    "onStateChanged": {
+      "type": "Trigger",
+      "readOnly": true,
+      "description": "Triggered when meeting state values change"
+    },
+    "responseReceived": {
+      "type": "Trigger",
+      "readOnly": true,
+      "description": "Triggered whenever a WebSocket message arrives from Google Meet"
+    }
+  },
+  "scripts": [
+    "googleMeet.js"
+  ],
+  "commands": {
+    "Send Chat Message": {
+      "menu": "",
+      "callback": "sendChatMessage",
+      "parameters": {
+        "Message": {
+          "type": "String",
+          "default": ""
+        }
+      }
+    },
+    "Send Reaction": {
+      "menu": "",
+      "callback": "sendReaction",
+      "parameters": {
+        "Reaction": {
+          "type": "Enum",
+          "options": {
+            "Sparkling Heart": "💖",
+            "Thumbs Up": "👍",
+            "Party Popper": "🎉",
+            "Clapping Hands": "👏",
+            "Tears of Joy": "😂",
+            "Open Mouth": "😮",
+            "Crying Face": "😢",
+            "Thinking Face": "🤔",
+            "Thumbs Down": "👎"
+          }
+        }
+      }
+    },
+    "Set Mute": {
+      "menu": "",
+      "callback": "setMute",
+      "parameters": {
+        "Muted": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Video": {
+      "menu": "",
+      "callback": "setVideo",
+      "parameters": {
+        "Video Off": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Hand Raised": {
+      "menu": "",
+      "callback": "setHandRaised",
+      "parameters": {
+        "Raised": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Captions": {
+      "menu": "",
+      "callback": "setCaptions",
+      "parameters": {
+        "Enabled": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Participants Panel": {
+      "menu": "",
+      "callback": "setParticipantsPanel",
+      "parameters": {
+        "Open": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Chat Panel": {
+      "menu": "",
+      "callback": "setChatPanel",
+      "parameters": {
+        "Open": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Set Host Controls Panel": {
+      "menu": "",
+      "callback": "setHostPanel",
+      "parameters": {
+        "Open": {
+          "type": "Boolean",
+          "default": true
+        }
+      }
+    },
+    "Pin Participant": {
+      "menu": "",
+      "callback": "pinParticipant",
+      "parameters": {
+        "Participant Name": {
+          "type": "String",
+          "default": ""
+        }
+      }
+    },
+    "Open Share Screen": {
+      "menu": "",
+      "callback": "openShareScreen"
+    },
+    "Mute All": {
+      "menu": "Host",
+      "callback": "muteAll"
+    },
+    "Mute Participant": {
+      "menu": "Host",
+      "callback": "muteParticipant",
+      "parameters": {
+        "Participant Name": {
+          "type": "String",
+          "default": ""
+        }
+      }
+    },
+    "Remove Participant": {
+      "menu": "Host",
+      "callback": "removeParticipantAction",
+      "parameters": {
+        "Participant Name": {
+          "type": "String",
+          "default": ""
+        }
+      }
+    },
+    "Leave Call": {
+      "menu": "Host",
+      "callback": "leaveCall"
+    }
+  }
+}
