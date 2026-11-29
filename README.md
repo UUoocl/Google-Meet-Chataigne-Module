@@ -2,6 +2,8 @@
 
 A Chataigne community custom module based on `WebSocket Server` that receives Google Meet meeting events and sends bidirectional control commands over WebSocket via the included [meet_console_injector.js](meet_console_injector.js) browser console script.
 
+video introduction: [https://youtu.be/4YzFXcEraXA](https://youtu.be/4YzFXcEraXA)
+
 ## Architecture
 
 ```
